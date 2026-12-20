@@ -1,0 +1,11 @@
+---
+import { DIGITAL_PRODUCTS } from '../config';
+import BuyButton from './BuyButton.astro';
+const p = DIGITAL_PRODUCTS.tracker;
+---
+<aside class="rounded-xl bg-slate-900 p-5 text-white">
+  <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">{p.format}</p>
+  <p class="mt-1 text-lg font-bold">{p.name}</p>
+  <p class="my-3 text-sm text-slate-300">{p.blurb}</p>
+  <BuyButton product={p} />
+</aside>

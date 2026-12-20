@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('comparisons', ({ data }) => !data.draft);
+  return entries.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+---
+<ArticleLayout article={article} />

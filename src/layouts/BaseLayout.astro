@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import { SITE } from '../config';
+
+const props = Astro.props;
+const nav = [
+  ['/comparisons/', 'Comparisons'],
+  ['/reviews/', 'Reviews'],
+  ['/methodology/', 'Methodology'],
+  ['/store/', 'Store'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO {...props} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:block focus:p-3">Skip to content</a>
+    <header class="border-b border-slate-200 bg-white">
+      <div class="wrap flex flex-wrap items-center justify-between gap-3 py-4">
+        <a href="/" class="text-lg font-bold">BioStack<span class="text-emerald-700">Compare</span></a>
+        <nav aria-label="Main" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-700">
+          {nav.map(([href, label]) => <a href={href} class="hover:text-emerald-700">{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="mt-16 border-t border-slate-200 bg-white py-10 text-sm text-slate-600">
+      <div class="wrap space-y-4">
+        <p class="max-w-3xl">
+          *These statements have not been evaluated by the Food and Drug Administration. Products discussed here are
+          not intended to diagnose, treat, cure, or prevent any disease. Content is for information only and is not
+          medical advice. Talk to a qualified clinician before taking any supplement.
+        </p>
+        <p class="max-w-3xl">We may earn a commission when you buy through links on this site, at no extra cost to you.</p>
+        <nav aria-label="Footer" class="flex flex-wrap gap-4 font-medium">
+          <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/affiliate-disclosure/">Affiliate Disclosure</a>
+        </nav>
+        <p>© {new Date().getFullYear()} {SITE.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>

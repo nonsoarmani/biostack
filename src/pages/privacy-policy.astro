@@ -1,0 +1,15 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout title="Privacy Policy" description="What data BioStackCompare and its partners handle.">
+  <p>Last updated: December 14, 2026.</p>
+  <h2>What we collect</h2>
+  <p>This site has no accounts, comment forms or advertising trackers. If you email us, we keep the message and your address so we can reply.</p>
+  <h2>Service providers</h2>
+  <p>Cloudflare hosts the site and processes technical data such as IP addresses to deliver and protect it. Purchases are processed by Gumroad under its own privacy policy. We receive order details such as your email address to deliver and support your purchase.</p>
+  <h2>Affiliate links</h2>
+  <p>When you follow an affiliate link, the retailer or its affiliate network may set cookies to credit the referral, under their own policies.</p>
+  <h2>Your rights</h2>
+  <p>To ask for a copy or deletion of your data, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</PageLayout>

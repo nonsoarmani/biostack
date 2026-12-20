@@ -1,0 +1,10 @@
+---
+const { status } = Astro.props;
+const map = {
+  verified: ['✓ COA verified', 'bg-emerald-100 text-emerald-900'],
+  partial: ['! Partial COA', 'bg-amber-100 text-amber-900'],
+  'not-checked': ['? Not yet checked', 'bg-amber-100 text-amber-900'],
+} as const;
+const [label, cls] = map[status as keyof typeof map];
+---
+<span class={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${cls}`}>{label}</span>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import BuyButton from '../components/BuyButton.astro';
+import { DIGITAL_PRODUCTS, SITE } from '../config';
+import { getArticles, isSample } from '../lib/content';
+
+const articles = await getArticles();
+// Show real comparisons first; fall back to the sample until you publish one.
+const comparisons = articles.filter((a) => a.collection === 'comparisons');
+const featured = comparisons.find((a) => !isSample(a)) ?? comparisons[0];
+const tracker = DIGITAL_PRODUCTS.tracker;
+const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url }];
+---
+<BaseLayout title="BioStackCompare: Longevity Supplements by Cost per Gram" description={SITE.description} schema={schema}>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="wrap py-12 sm:py-16">
+      <p class="text-sm font-bold uppercase tracking-wider text-emerald-800">Longevity supplements, measured</p>
+      <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">Compare what you actually pay per gram, and what the lab certificate shows.</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-700">NMN, NR, Urolithin A, spermidine and senolytics, compared on the same two yardsticks.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn" href="/comparisons/">See comparisons</a>
+        <a class="rounded-lg border border-slate-300 px-5 py-3 font-semibold" href="/methodology/">How we check</a>
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        <div class="card"><h2 class="text-lg">1. Certificate of Analysis review</h2><p class="mt-1 text-slate-700">We look for a third-party certificate tied to a lot number, a named lab and a date. If we can't find one, we say so.</p></div>
+        <div class="card"><h2 class="text-lg">2. True cost per gram</h2><p class="mt-1 text-slate-700">Price divided by grams of active ingredient, so a big bottle can't hide a small dose.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    {featured && (
+      <section>
+        <h2 class="h2">Featured comparison{isSample(featured) && ' (sample data)'}</h2>
+        <ComparisonTable products={featured.data.products} />
+        <p class="mt-3"><a class="font-semibold text-emerald-800 underline" href={`/comparisons/${featured.id}/`}>Read the full comparison</a></p>
+      </section>
+    )}
+    <section class="mt-12 grid items-center gap-6 rounded-2xl bg-slate-900 p-6 text-white sm:p-10 md:grid-cols-2">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">{tracker.format}</p>
+        <h2 class="mt-2 text-3xl text-white">{tracker.name}</h2>
+        <p class="my-4 text-slate-300">{tracker.blurb}</p>
+        <BuyButton product={tracker} />
+      </div>
+      <ul class="space-y-3">{tracker.features.map((f) => <li>✓ {f}</li>)}</ul>
+    </section>
+    <section>
+      <h2 class="h2">Latest reviews and comparisons</h2>
+      <div class="grid gap-4 md:grid-cols-3">{articles.slice(0, 6).map((a) => <ArticleCard article={a} />)}</div>
+    </section>
+  </div>
+</BaseLayout>

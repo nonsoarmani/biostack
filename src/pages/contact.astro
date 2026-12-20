@@ -1,0 +1,8 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout title="Contact" description="Contact BioStackCompare about corrections, certificates or orders.">
+  <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> for corrections, new Certificates of Analysis, or help with a download.</p>
+  <p>We can't give personal medical advice.</p>
+</PageLayout>

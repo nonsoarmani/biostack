@@ -1,0 +1,6 @@
+---
+const { product } = Astro.props;
+---
+{product.buyUrl
+  ? <a class="btn" href={product.buyUrl} target="_blank" rel="noopener">Buy for ${product.price} →</a>
+  : <span class="btn-off">Coming soon · ${product.price}</span>}

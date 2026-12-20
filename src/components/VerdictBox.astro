@@ -1,0 +1,22 @@
+---
+import AffiliateButton from './AffiliateButton.astro';
+import CoaBadge from './CoaBadge.astro';
+import { topPickOf, costPerGram, usd, type Article } from '../lib/content';
+const { article } = Astro.props as { article: Article };
+const pick = topPickOf(article);
+---
+<aside aria-label="Quick verdict" class="my-6 rounded-xl border-2 border-emerald-700 bg-white p-5">
+  <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Quick verdict · Top pick</p>
+  <p class="mt-2 text-xl font-bold">{pick.name}</p>
+  <p class="mt-1 flex flex-wrap items-center gap-2 text-sm">
+    <span class="font-semibold tabular-nums">{usd(costPerGram(pick))} per gram</span>
+    <CoaBadge status={pick.coaStatus} />
+    {article.data.rating && <span>Our score: <strong>{article.data.rating}/5</strong></span>}
+  </p>
+  <p class="my-3 text-slate-700">{article.data.verdict.summary}</p>
+  <p class="mb-3 text-xs text-slate-600">
+    Disclosure: we may earn a commission if you buy through this link, at no extra cost to you.{' '}
+    <a class="underline" href="/affiliate-disclosure/">Details</a>
+  </p>
+  <AffiliateButton affiliateKey={pick.affiliateKey} />
+</aside>

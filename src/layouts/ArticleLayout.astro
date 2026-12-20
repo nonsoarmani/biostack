@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import VerdictBox from '../components/VerdictBox.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import LabBreakdown from '../components/LabBreakdown.astro';
+import ProductCallout from '../components/ProductCallout.astro';
+import FAQ from '../components/FAQ.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { articleSchema } from '../lib/schema';
+import { getArticles, related, isSample, date, type Article } from '../lib/content';
+
+const { article } = Astro.props as { article: Article };
+const d = article.data;
+const { Content, headings } = await render(article);
+const more = related(article, await getArticles());
+const toc = [
+  { slug: 'comparison', text: 'Lab & cost-per-gram comparison' },
+  { slug: 'lab-tests', text: 'Lab test & purity breakdown' },
+  ...headings.filter((h) => h.depth === 2),
+  ...(d.faqs.length ? [{ slug: 'faq', text: 'FAQ' }] : []),
+];
+const section = article.collection === 'reviews' ? 'Reviews' : 'Comparisons';
+---
+<BaseLayout title={d.title} description={d.description} type="article"
+  image={`/og/${article.collection}-${article.id}.png`} noindex={isSample(article)} schema={articleSchema(article)}>
+  <div class="wrap py-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
+    <article class="min-w-0">
+      <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
+        <a href="/">Home</a> / <a href={`/${article.collection}/`}>{section}</a>
+      </nav>
+      {isSample(article) && (
+        <p class="mt-4 rounded-lg bg-amber-100 p-3 text-sm font-semibold text-amber-900">
+          SAMPLE PAGE: products, prices and results here are fictional. It is hidden from search engines. Delete it before launch.
+        </p>
+      )}
+      <h1 class="mt-3 text-3xl sm:text-4xl">{d.title}</h1>
+      <p class="mt-2 text-sm text-slate-600">
+        Published {date(d.pubDate)}{d.updatedDate && ` · Updated ${date(d.updatedDate)}`} · Prices checked {date(d.pricesCheckedDate)}
+      </p>
+
+      <VerdictBox article={article} />
+
+      <details class="card my-6" open>
+        <summary class="cursor-pointer font-semibold">Table of contents</summary>
+        <ul class="mt-3 space-y-2 text-sm">
+          {toc.map((h) => <li><a class="text-emerald-800 underline" href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </details>
+
+      <h2 id="comparison" class="h2">Lab &amp; cost-per-gram comparison</h2>
+      <ComparisonTable products={d.products} />
+      <p class="mt-2 text-xs text-slate-600">Cost per gram = price ÷ grams of active ingredient per container. <a class="underline" href="/methodology/">Method</a></p>
+
+      <h2 id="lab-tests" class="h2">Lab test &amp; purity breakdown</h2>
+      <LabBreakdown products={d.products} />
+
+      <div class="my-8 lg:hidden"><ProductCallout /></div>
+
+      <div class="prose mt-8"><Content /></div>
+
+      {d.faqs.length > 0 && (<><h2 id="faq" class="h2">Frequently asked questions</h2><FAQ faqs={d.faqs} /></>)}
+    </article>
+    <div class="hidden lg:block"><div class="sticky top-6"><ProductCallout /></div></div>
+  </div>
+  {more.length > 0 && (
+    <section class="wrap">
+      <h2 class="h2">Related comparisons</h2>
+      <div class="grid gap-4 md:grid-cols-3">{more.map((a) => <ArticleCard article={a} />)}</div>
+    </section>
+  )}
+</BaseLayout>

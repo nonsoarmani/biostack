@@ -1,0 +1,54 @@
+---
+import CoaBadge from './CoaBadge.astro';
+import AffiliateButton from './AffiliateButton.astro';
+import { costPerGram, usd, type Product } from '../lib/content';
+const { products, caption = 'Side-by-side lab and cost-per-gram comparison' } = Astro.props as {
+  products: Product[]; caption?: string;
+};
+const lowest = Math.min(...products.map(costPerGram));
+---
+{/* Phones: stacked cards. Larger screens: table. */}
+<div class="space-y-3 md:hidden">
+  {products.map((p) => (
+    <div class="card">
+      <p class="font-bold">{p.name}</p>
+      <p class="text-sm text-slate-600">{p.brand}</p>
+      <dl class="my-3 grid grid-cols-2 gap-y-2 text-sm">
+        <dt>Price</dt><dd class="text-right tabular-nums">{usd(p.price)}</dd>
+        <dt>Active dose</dt><dd class="text-right">{p.activeMgPerServing} mg × {p.servings}</dd>
+        <dt>True cost / gram</dt><dd class="text-right font-bold tabular-nums">{usd(costPerGram(p))}</dd>
+        <dt>Form</dt><dd class="text-right">{p.form}</dd>
+        <dt>3rd-party COA</dt><dd class="text-right"><CoaBadge status={p.coaStatus} /></dd>
+      </dl>
+      <AffiliateButton affiliateKey={p.affiliateKey} />
+    </div>
+  ))}
+</div>
+<div class="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white md:block">
+  <table class="w-full text-left text-sm">
+    <caption class="sr-only">{caption}</caption>
+    <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+      <tr>
+        {['Product', 'Price', 'Active dose', 'True cost / gram', 'Form', '3rd-party COA', 'Buy'].map((h) => <th scope="col" class="px-3 py-3">{h}</th>)}
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      {products.map((p) => (
+        <tr>
+          <th scope="row" class="px-3 py-3 font-semibold">{p.name}<span class="block text-xs font-normal text-slate-600">{p.brand}</span></th>
+          <td class="px-3 py-3 tabular-nums">{usd(p.price)}</td>
+          <td class="px-3 py-3">{p.activeMgPerServing} mg × {p.servings}</td>
+          <td class="px-3 py-3 font-bold tabular-nums">
+            {usd(costPerGram(p))}
+            {products.length > 1 && costPerGram(p) === lowest && <span class="block text-xs font-semibold text-emerald-800">Lowest</span>}
+          </td>
+          <td class="px-3 py-3">{p.form}</td>
+          <td class="px-3 py-3"><CoaBadge status={p.coaStatus} /></td>
+          <td class="px-3 py-3">
+            {p.affiliateKey ? <AffiliateButton affiliateKey={p.affiliateKey} label="View" /> : '—'}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

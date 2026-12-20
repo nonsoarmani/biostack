@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/content';
+const items = (await getArticles()).filter((a) => a.collection === 'comparisons');
+---
+<BaseLayout title="Supplement Comparisons" description="Supplement Comparisons with true cost per gram and lab certificate status.">
+  <div class="wrap py-10">
+    <h1 class="mb-6 text-3xl">Supplement Comparisons</h1>
+    {items.length === 0 && <p>New articles are on the way.</p>}
+    <div class="grid gap-4 md:grid-cols-3">{items.map((a) => <ArticleCard article={a} />)}</div>
+  </div>
+</BaseLayout>

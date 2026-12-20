@@ -1,0 +1,20 @@
+---
+import CoaBadge from './CoaBadge.astro';
+import { date, type Product } from '../lib/content';
+const { products } = Astro.props as { products: Product[] };
+---
+<div class="grid gap-4 sm:grid-cols-2">
+  {products.map((p) => (
+    <div class="card">
+      <h3 class="mb-2">{p.name}</h3>
+      <CoaBadge status={p.coaStatus} />
+      <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+        <dt class="text-slate-600">Testing lab</dt><dd>{p.lab ?? 'Not recorded'}</dd>
+        <dt class="text-slate-600">Lot number</dt><dd>{p.lot ?? 'Not recorded'}</dd>
+        <dt class="text-slate-600">COA date</dt><dd>{p.coaDate ? date(p.coaDate) : 'Not recorded'}</dd>
+        <dt class="text-slate-600">Purity result</dt><dd>{p.purity ?? 'Not recorded'}</dd>
+      </dl>
+      {p.coaUrl && <a class="mt-3 inline-block text-sm font-semibold text-emerald-800 underline" href={p.coaUrl} target="_blank" rel="nofollow noopener">View the certificate</a>}
+    </div>
+  ))}
+</div>

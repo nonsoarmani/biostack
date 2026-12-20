@@ -1,0 +1,8 @@
+---
+import { affiliateUrl } from '../lib/content';
+const { affiliateKey, label = 'Check current price' } = Astro.props;
+const url = affiliateUrl(affiliateKey);
+---
+{url
+  ? <a class="btn" href={url} target="_blank" rel="nofollow sponsored noopener">{label} →</a>
+  : <span class="btn-off">Link coming soon</span>}
