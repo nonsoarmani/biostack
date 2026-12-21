@@ -112,8 +112,11 @@ for (const a of loadArticles()) {
     const r = await get(p.productUrl);
     if (r.status < 200 || r.status >= 300) { allConfirmed = false; warn(`${p.name}: product page answered ${r.status || r.err}. Check the price by hand: ${p.productUrl}`); continue; }
     const html = new TextDecoder().decode(r.buf);
-    const [whole, cents = '00'] = Number(p.price).toFixed(2).split('.');
-    const re = new RegExp(`(?<![\\d.,])${whole}\\.${cents}(?!\\d)` + (cents === '00' ? `|(?<![\\d.,])\\$\\s?${whole}(?![\\d.,]\\d)` : ''));
+    const price = Number(p.price);
+    const forms = new Set([price.toFixed(2), String(price)]);
+    if (Number.isInteger(price)) forms.add(`${price}.0`);
+    const esc = (f) => f.replace('.', '\\.');
+    const re = new RegExp([...forms].map((f) => `(?<![\\d.,])${esc(f)}(?!\\.?\\d)`).join('|'));
     if (re.test(html)) continue;
     allConfirmed = false;
     warn(`${p.name}: the price $${Number(p.price).toFixed(2)} was not found on the product page. It may have changed (or the page loads prices with JavaScript). Check ${p.productUrl}, then update price and the numbers in the text.`);

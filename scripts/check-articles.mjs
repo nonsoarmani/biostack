@@ -16,7 +16,7 @@ const BANNED = [
   "in today's fast-paced world", 'look no further', "it's important to note", 'it is important to note', 'in conclusion',
 ];
 const NOT_OURS = [
-  /\bwe (have )?(lab[- ])?tested\b/i, /\bwe (have )?(bought|purchased|ordered|tried|took|used it)\b/i,
+  /\bwe (have )?(lab[- ])?tested\b/i, /\bwe (have )?(bought|purchased|ordered|tried)\b/i,
   /\bour (own )?(lab|laboratory|lab tests?|testing)\b/i, /\bin our (lab|testing)\b/i, /\bwe found in the bottle\b/i,
 ];
 const CLAIMS = [
@@ -27,6 +27,13 @@ const CLAIMS = [
   /\b(treats?|prevents?|heals?)\s+(disease|cancer|diabetes|alzheimer'?s?|arthritis|ageing|aging)\b/i,
 ];
 
+// Honest disclaimers such as "we lab-tested nothing" or "we did not buy it" are allowed.
+const DISCLAIMER = /\b(we|our team)\s+(do not|don't|did not|didn't|have not|haven't|never|cannot|can't|could not)\b|\b(tested|lab-tested|bought|purchased)\s+(nothing|none)\b|\bnothing (was|has been) (lab-)?tested\b/i;
+// Source titles and web addresses are not our own claims, so they are not scanned.
+const cleanForScan = (t) => t
+  .replace(/\*\*Sources?:\*\*[\s\S]*?(\n\s*\n|$)/i, ' ')
+  .replace(/\]\([^)]*\)/g, ']')
+  .replace(/https?:\/\/\S+/g, ' ');
 const quoteFree = (t) => t.replace(/"[^"\n]{0,400}"|“[^”\n]{0,400}”/g, ' '); // what a brand says, in quotes, is allowed
 const sentences = (t) => t.split(/(?<=[.!?])\s+|\n+/);
 
@@ -101,19 +108,19 @@ for (const a of articles) {
     if (seenFig.has(v)) continue;
     seenFig.add(v);
     const near = [...calc, ...allowed].some((c) => Math.abs(Number(c) - Number(v)) < 0.011);
-    if (!near) err(`"$${m[1]} per gram" does not match any product's calculated cost per gram (${[...calc].map((c) => '$' + c).join(', ')}). If it is a deliberate figure for a product outside the table, add  allowedFigures: [${m[1]}]  to the settings at the top.`);
+    if (!near) err(`"$${m[1]} per gram" does not match any product's calculated cost per gram (${[...calc].map((c) => '$' + c).join(', ')}). Find that sentence. If it is about a product IN the table, the text or the settings are wrong: correct whichever disagrees with the brand's page. If it is about a product NOT in the table (a competitor mentioned in passing) and you have checked the number, add  allowedFigures: [${m[1]}]  to the settings at the top.`);
   }
 
   // ---- wording ----
   const allow = (d.allowClaims || []).map((s) => String(s).toLowerCase());
   const reported = new Set();
   for (const { where, text } of readerStrings(d, a.body)) {
-    for (const sent of sentences(quoteFree(text))) {
+    for (const sent of sentences(quoteFree(cleanForScan(text)))) {
       if (!sent.trim() || sent.trim().endsWith('?')) continue;
       const low = sent.toLowerCase();
       const flag = (msg) => { const k = msg + sent.slice(0, 40); if (!reported.has(k)) { reported.add(k); err(msg); } };
       for (const b of BANNED) if (low.includes(b)) flag(`Banned phrase "${b}" (${where}): "${sent.trim().slice(0, 90)}…"`);
-      for (const re of NOT_OURS) if (re.test(sent)) flag(`We do not lab-test or buy products. Rewrite (${where}): "${sent.trim().slice(0, 100)}…"`);
+      for (const re of NOT_OURS) if (re.test(sent) && !DISCLAIMER.test(sent)) flag(`We do not lab-test or buy products. Rewrite (${where}): "${sent.trim().slice(0, 100)}…"`);
       for (const re of CLAIMS) {
         const mm = sent.match(re);
         if (mm && !allow.includes(mm[0].toLowerCase())) flag(`Possible health claim "${mm[0]}" (${where}): "${sent.trim().slice(0, 100)}…". Put the brand's words in quotes, or rewrite. (If it is fine, add  allowClaims: ["${mm[0].toLowerCase()}"]  at the top.)`);

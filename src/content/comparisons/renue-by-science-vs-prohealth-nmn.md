@@ -10,6 +10,7 @@ verdict:
 products:
   - name: "NMN Pure Powder"
     brand: "Renue By Science"
+    productUrl: "https://renuebyscience.com/products/pure-powder-100-grams"
     form: "Powder (100 g)"
     price: 54.95
     servings: 200
@@ -23,6 +24,7 @@ products:
     affiliateKey: "renue-by-science"
   - name: "NMN Pro Powder (Uthever)"
     brand: "ProHealth Longevity"
+    productUrl: "https://www.prohealth.com/products/prohealth-nmn-powder-1000-mg-30-grams-12-ph579"
     form: "Powder (30 g)"
     price: 55.95
     servings: 30
@@ -33,6 +35,7 @@ products:
     affiliateKey: "prohealth"
   - name: "NMN Pro 500 Capsules (Uthever)"
     brand: "ProHealth Longevity"
+    productUrl: "https://www.prohealth.com/products/prohealth-nmn-pro-500-enhanced-absorption-500-mg-60-capsules-ph583"
     form: "Capsule"
     price: 42.95
     servings: 30

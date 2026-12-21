@@ -2,8 +2,9 @@
 title: "Timeline Mitopure Review: Cost, Evidence and Lab Proof (2026)"
 description: "Timeline Mitopure (urolithin A) reviewed: about $6.60 per gram, what two human trials really found, and why we could not find a lot-level lab certificate."
 pubDate: 2026-12-20
-pricesCheckedDate: 2026-12-20
-molecules: ["Urolithin A"]
+pricesCheckedDate: 2026-12-21
+molecules: [ "Urolithin A" ]
+allowedFigures: [ 4.39 ]
 rating: 3.5
 verdict:
   topPick: "Mitopure Softgels"
@@ -11,6 +12,7 @@ verdict:
 products:
   - name: "Mitopure Softgels"
     brand: "Timeline"
+    productUrl: "https://timeline.com/products/mitopure-softgels"
     form: "Softgel"
     price: 99
     servings: 30
@@ -22,7 +24,7 @@ faqs:
   - q: "How much does Timeline Mitopure cost per day?"
     a: "At the $99 one-time price for 60 softgels, and the recommended two softgels (500 mg) a day, it costs $3.30 a day, or about $6.60 per gram of urolithin A. Timeline's page also suggests at least four months of use, which would be about $396 at that price."
   - q: "Does Timeline publish a certificate of analysis for Mitopure?"
-    a: "Not on the product page we read. It shows NSF, Clean Label and GRAS logos but no lot-level report of potency or contaminants. NSF's own database has a listing for the product that names lot numbers, so check that your lot is on it."
+    a: "Not on the product page we read. It shows NSF, Clean Label and GRAS logos but no lot-level report of potency or contaminants. Timeline's FAQ says the softgels are NSF Certified for Sport, but gives no way to check that or to get a report, so ask Timeline's customer care for the certificate for your lot."
   - q: "Is Mitopure clinically proven?"
     a: "It has been tested in human trials, but the results are mixed. In the two trials we read, neither met its main goal. Some secondary results, such as hamstring strength in one trial, did favor urolithin A. The first was paid for by the product's maker, and authors of both list the maker as their employer."
   - q: "What dose of urolithin A was studied?"
@@ -88,7 +90,7 @@ For this site, a verified product has a published certificate of analysis (COA) 
 
 The product page we read shows three logos: "Clean Label Certified," "NSF Certified for Sport" and "FDA GRAS Favorable Review." None links to a document, and none is a potency or contaminant report for a lot.
 
-NSF's Certified for Sport database does have a listing for Timeline's Mitopure softgels, and it names 26 lot numbers. The copy we could read did not show the certification wording or dates, so we cannot confirm the certification details. If you buy, check that the lot number on your pack is on that list. The GRAS claim is worded two different ways on Timeline's pages ("determined" and "favorably reviewed") with no notice number we could look up.
+Timeline's FAQ adds that the softgels and powder are NSF Certified for Sport (tested for banned substances), that the gummies are "NSF content certified," and that products undergo third-party testing for identity, authenticity, purity and safety. The FAQ gives no way to verify any of this. An NSF listing page we had linked earlier returned "not found" when we rechecked it on December 21, so we cannot confirm the certification ourselves. If you buy, search NSF's own certified-product database for the product and ask Timeline's customer care for the certificate for your lot. NSF Certified for Sport is also a different kind of check from a potency and contaminant report for a lot. The GRAS claim is worded two different ways on Timeline's pages ("determined" and "favorably reviewed") with no notice number we could look up.
 
 We mark Mitopure **not yet checked**. This is not a finding that the product is poor. We found no lot-level report to review, and Timeline may supply one if you ask. If you get one, send it to us through the [contact page](/contact/) and we will update this review.
 
@@ -108,12 +110,12 @@ This is an editorial judgment, not a lab result. The score reflects three things
 
 ## Who should buy it, and who should wait
 
-- **Consider it** if you want the urolithin A product with the most published human data and you are comfortable paying about $3.30 a day. Ask Timeline for the lot's certificate, and check your lot on NSF's list.
+- **Consider it** if you want the urolithin A product with the most published human data and you are comfortable paying about $3.30 a day. Ask Timeline for the certificate for your lot before you rely on the NSF claim.
 - **Wait or compare** if price per gram matters most, or if you want to see a published certificate before paying.
 - **Talk to a clinician first** if you take medication, are pregnant or breastfeeding, or have a medical condition. Whether you should take urolithin A at all is a medical question, not one a price comparison can answer.
 
 ## How we made this review
 
-We read Timeline's product and science pages, NSF's listing, the two trial papers linked above, and DoNotAge's product page in December 2026, and worked out the prices ourselves. We do not buy or lab-test the products. Where we could not confirm something, we say so. Treat the page as a snapshot and check Timeline's page before buying.
+We read Timeline's product, FAQ and science pages, the two trial papers linked above, and DoNotAge's product page in December 2026, and worked out the prices ourselves. We do not buy or lab-test the products. Where we could not confirm something, we say so. Treat the page as a snapshot and check Timeline's page before buying.
 
-**Sources:** [Timeline Mitopure softgels](https://timeline.com/products/mitopure-softgels), [Timeline urolithin A science page](https://www.timeline.com/pages/urolithin-a-the-complete-science), [Timeline study blog](https://www.timeline.com/blog/new-study-mitopure-improves-muscle-health-in-athletes), [NSF listing](https://nsfsport-prod.nsf.org/certified-products/listing-detail.php?id=1635545), [Trial 1 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8777576), [Trial 2 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9133463), [DoNotAge Rubana](https://donotage.org/rubana).
+**Sources:** [Timeline Mitopure softgels](https://timeline.com/products/mitopure-softgels), [Timeline urolithin A science page](https://www.timeline.com/pages/urolithin-a-the-complete-science), [Timeline study blog](https://www.timeline.com/blog/new-study-mitopure-improves-muscle-health-in-athletes), [Timeline FAQ](https://timeline.com/faq), [Trial 1 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8777576), [Trial 2 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9133463), [DoNotAge Rubana](https://donotage.org/rubana).
