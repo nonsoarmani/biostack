@@ -2,7 +2,7 @@
 title: "Timeline Mitopure Review: Cost, Evidence and Lab Proof (2026)"
 description: "Timeline Mitopure (urolithin A) reviewed: about $6.60 per gram, what two human trials really found, and why we could not find a lot-level lab certificate."
 pubDate: 2026-12-20
-pricesCheckedDate: 2026-12-21
+pricesCheckedDate: 2026-12-22
 molecules: [ "Urolithin A" ]
 allowedFigures: [ 4.39 ]
 rating: 3.5
