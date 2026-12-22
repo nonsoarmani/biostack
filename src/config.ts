@@ -17,7 +17,7 @@ export const DIGITAL_PRODUCTS = {
     format: 'Excel / Google Sheets',
     buyUrl: 'https://taranormanstores.gumroad.com/l/longevity',
     blurb: 'Work out the true cost per gram of every supplement you take and log your blood markers over time.',
-    features: ['Cost-per-gram calculator', 'Monthly stack budget', 'Biomarker log with trend view'],
+   features: ['Cost per gram, day, month and year for 40 products', 'COA Vault with automatic 8-check grading', 'Biomarker log, trends and charts for 24 markers', 'Price compare and switch-and-save', 'Change log matched to your blood tests', 'Excel and Google Sheets, with a filled-in example'],
   },
   coaGuide: {
     name: 'COA Lab-Testing Buying Guide',
