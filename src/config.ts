@@ -15,7 +15,7 @@ export const DIGITAL_PRODUCTS = {
     name: 'Longevity Cost & Biomarker Tracker',
     price: 24,
     format: 'Excel / Google Sheets',
-    buyUrl: '',
+    buyUrl: 'https://taranormanstores.gumroad.com/l/longevity',
     blurb: 'Work out the true cost per gram of every supplement you take and log your blood markers over time.',
     features: ['Cost-per-gram calculator', 'Monthly stack budget', 'Biomarker log with trend view'],
   },
