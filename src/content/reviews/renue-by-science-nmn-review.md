@@ -25,16 +25,16 @@ products:
     purity: "NMN 100.001 g/100 g by HPLC (specification: more than 100 g/100 g); potency only, no heavy metals or microbiology on this lot's certificate"
     affiliateKey: "renue-by-science"
 faqs:
-  - question: "Is Renue By Science NMN legit?"
-    answer: "Renue publishes certificates for every batch on its transparency page, and the certificates we opened name outside labs. The lot now shipping has a potency report only, so whether it is legit on contaminants is not shown for that lot."
-  - question: "Does Renue NMN Pure Powder have a COA?"
-    answer: "Yes. Lot 102827958 has a Summit Nutritional certificate showing NMN by HPLC, dated 11/05/2026 on the transparency page. It does not include heavy metals or microbiology."
-  - question: "Is there a Renue By Science coupon?"
-    answer: "We did not find a coupon code on the Renue pages we opened. The product page shows a banner for 10% savings on subscriptions, with no terms stated."
-  - question: "How much does Renue NMN Pure Powder cost per gram?"
-    answer: "At $54.95 for 100 g, it is $0.55 per gram. At the label's two scoops a day (1,000 mg), that is about $0.55 per day."
-  - question: "Does Renue ship internationally?"
-    answer: "Its shipping page lists many countries and a list of excluded ones. Delivery is stated as roughly 5 to 15 business days internationally, and duties may be collected at delivery."
+  - q: "Is Renue By Science NMN legit?"
+    a: "Renue publishes certificates for every batch on its transparency page, and the certificates we opened name outside labs. The lot now shipping has a potency report only, so whether it is legit on contaminants is not shown for that lot."
+  - q: "Does Renue NMN Pure Powder have a COA?"
+    a: "Yes. Lot 102827958 has a Summit Nutritional certificate showing NMN by HPLC, dated 11/05/2026 on the transparency page. It does not include heavy metals or microbiology."
+  - q: "Is there a Renue By Science coupon?"
+    a: "We did not find a coupon code on the Renue pages we opened. The product page shows a banner for 10% savings on subscriptions, with no terms stated."
+  - q: "How much does Renue NMN Pure Powder cost per gram?"
+    a: "At $54.95 for 100 g, it is $0.55 per gram. At the label's two scoops a day (1,000 mg), that is about $0.55 per day."
+  - q: "Does Renue ship internationally?"
+    a: "Its shipping page lists many countries and a list of excluded ones. Delivery is stated as roughly 5 to 15 business days internationally, and duties may be collected at delivery."
 ---
 
 ## What it is and what's in each serving

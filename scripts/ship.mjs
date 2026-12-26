@@ -2,8 +2,10 @@
 // Optional message:  npm run ship -- "Add NMN vs NR article"
 import { spawnSync } from 'node:child_process';
 
+// Only npm needs a shell on Windows (it is npm.cmd). node and git must NOT use one:
+// a shell splits the commit message at its spaces and Git then fails with "pathspec ... did not match".
 const sh = (cmd, args, quiet = false) =>
-  spawnSync(cmd, args, { stdio: quiet ? 'pipe' : 'inherit', shell: process.platform === 'win32', encoding: 'utf8' });
+  spawnSync(cmd, args, { stdio: quiet ? 'pipe' : 'inherit', shell: process.platform === 'win32' && cmd === 'npm', encoding: 'utf8' });
 const step = (title) => console.log(`\n▶ ${title}`);
 const stop = (msg) => { console.log(`\n✗ Stopped: ${msg}\n  Nothing was published.\n`); process.exit(1); };
 
