@@ -2,10 +2,10 @@
 title: "DoNotAge NMN Review: Price, Doses and COA Check (2026)"
 description: "DoNotAge NMN review: powder and capsule prices from $0.70 per gram, a 1,000 mg daily serving, and whether batch testing can be checked against a certificate."
 pubDate: 2026-12-26
-pricesCheckedDate: 2026-12-26
-molecules: ["NMN"]
+pricesCheckedDate: 2026-12-27
+molecules: [ "NMN" ]
 draft: false
-allowedFigures: [2.27, 2.00, 0.55]
+allowedFigures: [ 2.27, 2.00, 0.55 ]
 rating: 2.5
 verdict:
   topPick: "Pure NMN Powder (183 g)"
